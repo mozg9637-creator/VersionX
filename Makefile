@@ -10,7 +10,6 @@ TWEAK_NAME = VersionX
 VersionX_FILES = Tweak.xm
 VersionX_CFLAGS = -fobjc-arc
 VersionX_FRAMEWORKS = Foundation UIKit
-VersionX_PRIVATE_FRAMEWORKS = MobileGestalt
 VersionX_LIBRARIES = substrate
 VersionX_INSTALL_PATH = /Library/MobileSubstrate/DynamicLibraries
 
