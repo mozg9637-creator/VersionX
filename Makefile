@@ -14,7 +14,7 @@ VersionX_LIBRARIES = substrate
 VersionX_INSTALL_PATH = /Library/MobileSubstrate/DynamicLibraries
 
 APPLICATION_NAME = VersionXApp
-VersionXApp_FILES = AppDelegate.m ViewController.m
+VersionXApp_FILES = main.m AppDelegate.m ViewController.m
 VersionXApp_FRAMEWORKS = UIKit Foundation
 VersionXApp_CFLAGS = -fobjc-arc
 VersionXApp_INFO_PLIST = Info.plist
