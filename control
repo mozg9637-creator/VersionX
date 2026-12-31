@@ -1,0 +1,9 @@
+Package: com.versionx.manager
+Name: VersionX
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Displayed iOS version customizer for rootless jailbreaks.
+Maintainer: VersionX
+Author: VersionX
+Section: Tweaks
+Depends: mobilesubstrate
