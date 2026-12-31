@@ -5,6 +5,11 @@
 
 static NSString * const VXDomain = @"com.versionx.manager";
 static NSString * const VXPrefsPath = @"/var/mobile/Library/Preferences/com.versionx.manager.plist";
+static NSString * const VXStatusPath = @"/var/mobile/versionx_status.txt";
+
+static void VXWriteStatus(NSString *text) {
+    [text writeToFile:VXStatusPath atomically:YES encoding:NSUTF8StringEncoding error:nil];
+}
 
 static NSString *VXReadValue(NSString *key) {
     // Сначала cfprefsd (то, что пишет экран настроек), затем файл как запасной вариант.
@@ -35,6 +40,7 @@ static CFTypeRef VXMGCopyAnswer(CFStringRef key) {
         }
 
         if (replacement) {
+            VXWriteStatus([NSString stringWithFormat:@"OK: %@ -> %@ in %@", name, replacement, [[NSBundle mainBundle] bundleIdentifier]]);
             return (__bridge_retained CFTypeRef)[replacement copy];
         }
     }
@@ -52,8 +58,10 @@ static CFTypeRef VXMGCopyAnswer(CFStringRef key) {
         if (symbol) {
             MSHookFunction(symbol, (void *)&VXMGCopyAnswer, (void **)&origMGCopyAnswer);
             NSLog(@"[VersionX] MGCopyAnswer hook installed in %@", [[NSBundle mainBundle] bundleIdentifier]);
+            VXWriteStatus([NSString stringWithFormat:@"hook installed in %@ (waiting for a query)", [[NSBundle mainBundle] bundleIdentifier]]);
         } else {
             NSLog(@"[VersionX] MGCopyAnswer not found, hook NOT installed");
+            VXWriteStatus(@"hook NOT installed: MGCopyAnswer symbol not found");
         }
     }
 }
