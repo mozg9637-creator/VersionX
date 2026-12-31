@@ -6,4 +6,4 @@ Description: Displayed iOS version customizer for rootless jailbreaks.
 Maintainer: VersionX
 Author: VersionX
 Section: Tweaks
-Depends: ellekit
+Depends: ellekit, preferenceloader

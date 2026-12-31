@@ -15,5 +15,12 @@
         <key>label</key>
         <string>VersionX</string>
     </dict>
+    <key>filter</key>
+    <dict>
+        <key>Bundles</key>
+        <array>
+            <string>com.apple.Preferences</string>
+        </array>
+    </dict>
 </dict>
 </plist>
