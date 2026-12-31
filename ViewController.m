@@ -36,7 +36,7 @@ static NSString * const VXPrefsPath = @"/var/mobile/Library/Preferences/com.vers
     field.clearButtonMode = UITextFieldViewModeWhileEditing;
     field.font = [UIFont monospacedSystemFontOfSize:17 weight:UIFontWeightMedium];
     field.translatesAutoresizingMaskIntoConstraints = NO;
-    field.heightAnchor.constraintEqualToConstant(48).active = YES;
+    [field.heightAnchor constraintEqualToConstant:48].active = YES;
     return field;
 }
 
@@ -69,7 +69,7 @@ static NSString * const VXPrefsPath = @"/var/mobile/Library/Preferences/com.vers
     hero.backgroundColor = [UIColor colorWithRed:0.12 green:0.37 blue:0.95 alpha:1];
     hero.layer.cornerRadius = 24;
     hero.translatesAutoresizingMaskIntoConstraints = NO;
-    hero.heightAnchor.constraintEqualToConstant(154).active = YES;
+    [hero.heightAnchor constraintEqualToConstant:154].active = YES;
 
     UILabel *brand = [self label:@"VersionX" size:27 weight:UIFontWeightBold color:UIColor.whiteColor];
     UILabel *subtitle = [self label:@"iOS Version Manager" size:14 weight:UIFontWeightMedium color:[UIColor colorWithWhite:1 alpha:0.82]];
@@ -103,14 +103,14 @@ static NSString * const VXPrefsPath = @"/var/mobile/Library/Preferences/com.vers
     [apply setTitleColor:UIColor.whiteColor forState:UIControlStateNormal];
     apply.backgroundColor = [UIColor systemBlueColor];
     apply.layer.cornerRadius = 15;
-    apply.heightAnchor.constraintEqualToConstant(54).active = YES;
+    [apply.heightAnchor constraintEqualToConstant:54].active = YES;
     [apply addTarget:self action:@selector(applyVersion) forControlEvents:UIControlEventTouchUpInside];
     [stack addArrangedSubview:apply];
 
     UIButton *reset = [UIButton buttonWithType:UIButtonTypeSystem];
     [reset setTitle:@"Restore original values" forState:UIControlStateNormal];
     reset.titleLabel.font = [UIFont systemFontOfSize:16 weight:UIFontWeightMedium];
-    reset.heightAnchor.constraintEqualToConstant(44).active = YES;
+    [reset.heightAnchor constraintEqualToConstant:44].active = YES;
     [reset addTarget:self action:@selector(resetVersion) forControlEvents:UIControlEventTouchUpInside];
     [stack addArrangedSubview:reset];
 
