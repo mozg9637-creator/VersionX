@@ -15,7 +15,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential clang make perl python3 git dpkg-dev fakeroot libssl-dev pkg-config
+          sudo apt-get install -y build-essential clang make perl python3 git dpkg-dev fakeroot libssl-dev pkg-config libplist-dev
 
       - name: Build and install ldid
         run: |
