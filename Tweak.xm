@@ -3,11 +3,17 @@
 #import <substrate.h>
 #import <dlfcn.h>
 
+static NSString * const VXDomain = @"com.versionx.manager";
 static NSString * const VXPrefsPath = @"/var/mobile/Library/Preferences/com.versionx.manager.plist";
 
 static NSString *VXReadValue(NSString *key) {
-    NSDictionary *prefs = [NSDictionary dictionaryWithContentsOfFile:VXPrefsPath];
-    id value = prefs[key];
+    // Сначала cfprefsd (то, что пишет экран настроек), затем файл как запасной вариант.
+    CFPropertyListRef cfValue = CFPreferencesCopyAppValue((__bridge CFStringRef)key, (__bridge CFStringRef)VXDomain);
+    id value = (__bridge_transfer id)cfValue;
+    if (![value isKindOfClass:[NSString class]]) {
+        NSDictionary *prefs = [NSDictionary dictionaryWithContentsOfFile:VXPrefsPath];
+        value = prefs[key];
+    }
     if (![value isKindOfClass:[NSString class]] || [(NSString *)value length] == 0) {
         return nil;
     }
@@ -29,7 +35,7 @@ static CFTypeRef VXMGCopyAnswer(CFStringRef key) {
         }
 
         if (replacement) {
-            return CFRetain((__bridge CFStringRef)replacement);
+            return (__bridge_retained CFTypeRef)[replacement copy];
         }
     }
 
@@ -38,13 +44,16 @@ static CFTypeRef VXMGCopyAnswer(CFStringRef key) {
 
 %ctor {
     @autoreleasepool {
-        void *handle = dlopen("/System/Library/PrivateFrameworks/MobileGestalt.framework/MobileGestalt", RTLD_LAZY);
+        void *handle = dlopen("/usr/lib/libMobileGestalt.dylib", RTLD_LAZY);
         if (!handle) {
-            handle = dlopen("/var/jb/System/Library/PrivateFrameworks/MobileGestalt.framework/MobileGestalt", RTLD_LAZY);
+            handle = dlopen("/System/Library/PrivateFrameworks/MobileGestalt.framework/MobileGestalt", RTLD_LAZY);
         }
         void *symbol = handle ? dlsym(handle, "MGCopyAnswer") : NULL;
         if (symbol) {
             MSHookFunction(symbol, (void *)&VXMGCopyAnswer, (void **)&origMGCopyAnswer);
+            NSLog(@"[VersionX] MGCopyAnswer hook installed in %@", [[NSBundle mainBundle] bundleIdentifier]);
+        } else {
+            NSLog(@"[VersionX] MGCopyAnswer not found, hook NOT installed");
         }
     }
 }
