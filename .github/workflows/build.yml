@@ -5,6 +5,10 @@ on:
     branches: [ "main", "master" ]
   workflow_dispatch:
 
+env:
+  # Ссылка на готовый Linux iOS-toolchain (tar.xz). Укажите актуальную из релизов
+  TOOLCHAIN_URL: "https://github.com/OWNER/REPO/releases/download/TAG/toolchain-linux-iphone.tar.xz"
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,6 +34,18 @@ jobs:
           rm -rf "$HOME/theos/sdks"
           git clone --depth 1 https://github.com/theos/sdks.git "$HOME/theos/sdks"
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+
+      - name: Install iOS toolchain
+        run: |
+          if [ "$TOOLCHAIN_URL" = "https://github.com/OWNER/REPO/releases/download/TAG/toolchain-linux-iphone.tar.xz" ]; then
+            echo "::error::Укажите TOOLCHAIN_URL в env файла build.yml"
+            exit 1
+          fi
+          mkdir -p "$HOME/theos/toolchain/linux/iphone"
+          curl -fL "$TOOLCHAIN_URL" -o /tmp/toolchain.tar.xz
+          tar -xJf /tmp/toolchain.tar.xz -C "$HOME/theos/toolchain/linux/iphone" --strip-components=1
+          test -x "$HOME/theos/toolchain/linux/iphone/bin/clang" || { echo "::error::clang не найден в toolchain"; find "$HOME/theos/toolchain/linux/iphone" -maxdepth 3; exit 1; }
+          "$HOME/theos/toolchain/linux/iphone/bin/clang" --version
 
       - name: Build rootless Debian package
         run: |
