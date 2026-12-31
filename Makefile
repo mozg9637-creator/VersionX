@@ -1,5 +1,5 @@
 THEOS ?= $(HOME)/theos
-ARCHS = arm64 arm64e
+ARCHS = arm64
 TARGET = iphone:clang:latest:15.0
 THEOS_PACKAGE_SCHEME = rootless
 INSTALL_TARGET_PROCESSES = SpringBoard Preferences
@@ -24,5 +24,16 @@ VersionXApp_INSTALL_PATH = /Applications
 include $(THEOS_MAKE_PATH)/tweak.mk
 include $(THEOS_MAKE_PATH)/application.mk
 
+include $(THEOS_MAKE_PATH)/bundle.mk
+
+BUNDLE_NAME = VersionXPrefs
+VersionXPrefs_FILES = prefs/VXPrefsRoot.m
+VersionXPrefs_RESOURCE_DIRS = prefs/Resources
+VersionXPrefs_FRAMEWORKS = UIKit
+VersionXPrefs_PRIVATE_FRAMEWORKS = Preferences
+VersionXPrefs_CFLAGS = -fobjc-arc
+VersionXPrefs_INSTALL_PATH = /Library/PreferenceBundles
+
 after-install::
 	install.exec "sbreload"
+

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>items</key>
+    <array>
+        <dict>
+            <key>cell</key><string>PSGroupCell</string>
+            <key>label</key><string>Displayed version</string>
+            <key>footerText</key><string>Оставьте поле пустым, чтобы вернуть исходное значение. После изменения сделайте respring.</string>
+        </dict>
+        <dict>
+            <key>cell</key><string>PSEditTextCell</string>
+            <key>label</key><string>iOS Version</string>
+            <key>key</key><string>ProductVersion</string>
+            <key>defaults</key><string>com.versionx.manager</string>
+            <key>placeholder</key><string>например 17.7.2</string>
+            <key>keyboard</key><string>ASCIICapable</string>
+            <key>autocorrection</key><integer>0</integer>
+            <key>autocapitalization</key><integer>0</integer>
+        </dict>
+        <dict>
+            <key>cell</key><string>PSEditTextCell</string>
+            <key>label</key><string>Build Number</string>
+            <key>key</key><string>ProductBuildVersion</string>
+            <key>defaults</key><string>com.versionx.manager</string>
+            <key>placeholder</key><string>например 21H221</string>
+            <key>keyboard</key><string>ASCIICapable</string>
+            <key>autocorrection</key><integer>0</integer>
+            <key>autocapitalization</key><integer>0</integer>
+        </dict>
+    </array>
+    <key>title</key>
+    <string>VersionX</string>
+</dict>
+</plist>
